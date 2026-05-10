@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+/>
+
+<title>Now Feeling Radio</title>
+
+
+
+<!-- ======================
+     RETRO DOT FONT
+====================== -->
+
+<link
+rel="preconnect"
+href="https://fonts.googleapis.com"
+/>
+
+<link
+rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin
+/>
+
+<link
+href="https://fonts.googleapis.com/css2?family=VT323&display=swap"
+rel="stylesheet"
+/>
+
+
+
+<style>
+
+body{
+
+  margin:0;
+
+  background:transparent;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  height:100vh;
+
+  overflow:hidden;
+
+  font-family:
+    "Noto Sans JP",
+    sans-serif;
+}
+
+
+
+/* ======================
+   RADIO BODY
+====================== */
+
+.radio{
+
+  width:320px;
+
+  padding:18px;
+
+  box-sizing:border-box;
+
+  border-radius:30px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #f7f1ef,
+      #efe3de
+    );
+
+  position:relative;
+
+  overflow:hidden;
+
+  box-shadow:
+    0 6px 18px rgba(0,0,0,.08);
+}
+
+
+
+/* ======================
+   WOOD TEXTURE
+====================== */
+
+.radio::before{
+
+  content:"";
+
+  position:absolute;
+
+  inset:0;
+
+  opacity:.045;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255,255,255,.45),
+      rgba(255,255,255,.45) 2px,
+      transparent 2px,
+      transparent 7px
+    );
+
+  pointer-events:none;
+}
+
+
+
+/* ======================
+   NOISE
+====================== */
+
+.radio::after{
+
+  content:"";
+
+  position:absolute;
+
+  inset:0;
+
+  opacity:.018;
+
+  background-image:
+    radial-gradient(
+      #000 0.5px,
+      transparent 0.5px
+    );
+
+  background-size:
+    4px 4px;
+
+  pointer-events:none;
+}
+
+
+
+/* ======================
+   SPEAKER
+====================== */
+
+.speaker{
+
+  height:72px;
+
+  border-radius:18px;
+
+  background:
+    rgba(120,98,87,.06);
+
+  margin-bottom:16px;
+
+  position:relative;
+
+  overflow:hidden;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+
+
+/* ======================
+   SPEAKER LINES
+====================== */
+
+.speaker::before{
+
+  content:"";
+
+  width:84%;
+
+  height:60%;
+
+  background:
+    repeating-linear-gradient(
+      to right,
+      rgba(120,98,87,.22),
+      rgba(120,98,87,.22) 2px,
+      transparent 2px,
+      transparent 7px
+    );
+
+  border-radius:8px;
+}
+
+
+
+/* ======================
+   LOWER AREA
+====================== */
+
+.lower{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:flex-end;
+
+  gap:18px;
+}
+
+
+
+/* ======================
+   PANEL
+====================== */
+
+.panel{
+
+  flex:1;
+
+  background:
+    linear-gradient(
+      180deg,
+      #d6c4ba,
+      #ccb7ab
+    );
+
+  border-radius:18px;
+
+  padding:
+    14px 16px 14px 16px;
+
+  position:relative;
+
+  overflow:hidden;
+
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,.3),
+    inset 0 -2px 4px rgba(0,0,0,.05);
+}
+
+
+
+/* ======================
+   PANEL NOISE
+====================== */
+
+.panel::before{
+
+  content:"";
+
+  position:absolute;
+
+  inset:0;
+
+  opacity:.035;
+
+  background-image:
+    radial-gradient(
+      #000 0.5px,
+      transparent 0.5px
+    );
+
+  background-size:
+    3px 3px;
+
+  pointer-events:none;
+}
+
+
+
+/* ======================
+   ON AIR
+====================== */
+
+.onair{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:6px;
+
+  margin-bottom:8px;
+}
+
+
+
+/* ======================
+   LED
+====================== */
+
+.led{
+
+  width:7px;
+  height:7px;
+
+  border-radius:50%;
+
+  background:#f1c59f;
+
+  box-shadow:
+    0 0 8px rgba(241,197,159,.75);
+}
+
+
+
+/* ======================
+   LABEL
+====================== */
+
+.label{
+
+  font-family:
+    'VT323',
+    monospace;
+
+  font-size:18px;
+
+  letter-spacing:.08em;
+
+  color:#58473f;
+}
+
+
+
+/* ======================
+   FEELING
+====================== */
+
+.feeling{
+
+  font-family:
+    'VT323',
+    monospace;
+
+  font-size:28px;
+
+  line-height:1;
+
+  color:#3f342d;
+
+  margin-bottom:8px;
+
+  white-space:nowrap;
+
+  overflow:hidden;
+
+  text-overflow:ellipsis;
+}
+
+
+
+/* ======================
+   FREQUENCY
+====================== */
+
+.frequency{
+
+  font-family:
+    'VT323',
+    monospace;
+
+  font-size:18px;
+
+  color:#5e4c43;
+
+  margin-bottom:12px;
+}
+
+
+
+/* ======================
+   BAR
+====================== */
+
+.bar{
+
+  position:relative;
+
+  width:100%;
+
+  height:2px;
+
+  background:
+    rgba(90,70,60,.18);
+
+  border-radius:999px;
+}
+
+
+
+/* ======================
+   KNOB POINT
+====================== */
+
+.point{
+
+  position:absolute;
+
+  top:50%;
+
+  width:10px;
+  height:10px;
+
+  border-radius:50%;
+
+  background:#8e7163;
+
+  transform:
+    translate(-50%,-50%);
+
+  box-shadow:
+    0 0 0 4px rgba(142,113,99,.12);
+
+  transition:
+    .28s ease;
+}
+
+
+
+/* ======================
+   RIGHT SIDE
+====================== */
+
+.side{
+
+  display:flex;
+
+  flex-direction:column;
+
+  align-items:center;
+
+  gap:10px;
+}
+
+
+
+/* ======================
+   DIAL
+====================== */
+
+.dial{
+
+  width:58px;
+  height:58px;
+
+  border-radius:50%;
+
+  background:
+    radial-gradient(
+      circle at 35% 35%,
+      #efe4de,
+      #c8afa2
+    );
+
+  position:relative;
+
+  cursor:pointer;
+
+  box-shadow:
+    inset 0 2px 4px rgba(255,255,255,.45),
+    inset 0 -3px 6px rgba(0,0,0,.08),
+    0 3px 8px rgba(0,0,0,.06);
+
+  transition:.18s ease;
+}
+
+
+
+/* ======================
+   DIAL LINE
+====================== */
+
+.dial::before{
+
+  content:"";
+
+  position:absolute;
+
+  width:2px;
+  height:14px;
+
+  background:#705f56;
+
+  border-radius:999px;
+
+  top:9px;
+  left:50%;
+
+  transform:
+    translateX(-50%);
+}
+
+
+
+/* ======================
+   DIAL HOVER
+====================== */
+
+.dial:hover{
+
+  transform:
+    rotate(18deg);
+}
+
+
+
+/* ======================
+   TUNE
+====================== */
+
+.tune{
+
+  font-size:9px;
+
+  letter-spacing:.24em;
+
+  color:#9d897e;
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+
+<div class="radio">
+
+
+
+  <!-- ======================
+       SPEAKER
+  ====================== -->
+
+  <div class="speaker"></div>
+
+
+
+  <!-- ======================
+       LOWER
+  ====================== -->
+
+  <div class="lower">
+
+
+
+    <!-- PANEL -->
+
+    <div class="panel">
+
+
+      <div class="onair">
+
+        <div class="led"></div>
+
+        <div class="label">
+          ON AIR
+        </div>
+
+      </div>
+
+
+
+      <div
+        class="feeling"
+        id="feeling"
+      >
+        Quiet FM
+      </div>
+
+
+
+      <div
+        class="frequency"
+        id="frequency"
+      >
+        87.4 FM
+      </div>
+
+
+
+      <div class="bar">
+
+        <div
+          class="point"
+          id="point"
+        ></div>
+
+      </div>
+
+
+    </div>
+
+
+
+    <!-- DIAL -->
+
+    <div class="side">
+
+      <div
+        class="dial"
+        id="dial"
+      ></div>
+
+      <div class="tune">
+        TUNE
+      </div>
+
+    </div>
+
+
+  </div>
+
+
+</div>
+
+
+
+<script>
+
+/* ======================
+   CHANNELS
+====================== */
+
+const channels = [
+
+{
+  name:'Heavy FM',
+  freq:'82.3 FM'
+},
+
+{
+  name:'Quiet FM',
+  freq:'87.4 FM'
+},
+
+{
+  name:'Soft FM',
+  freq:'91.8 FM'
+},
+
+{
+  name:'Warm Light FM',
+  freq:'96.2 FM'
+},
+
+{
+  name:'Late Night FM',
+  freq:'102.7 FM'
+}
+
+];
+
+
+/* ======================
+   DEFAULT TIME
+====================== */
+
+function getDefaultChannel(){
+
+  const hour =
+    new Date().getHours();
+
+
+  if(hour >= 0 && hour < 4){
+
+    return 4;
+  }
+
+
+  if(hour >= 4 && hour < 8){
+
+    return 1;
+  }
+
+
+  if(hour >= 8 && hour < 12){
+
+    return 2;
+  }
+
+
+  if(hour >= 12 && hour < 17){
+
+    return 3;
+  }
+
+
+  if(hour >= 17 && hour < 21){
+
+    return 2;
+  }
+
+
+  return 1;
+
+}
+
+
+/* ======================
+   ELEMENTS
+====================== */
+
+const feeling =
+  document.getElementById(
+    'feeling'
+  );
+
+const frequency =
+  document.getElementById(
+    'frequency'
+  );
+
+const point =
+  document.getElementById(
+    'point'
+  );
+
+const dial =
+  document.getElementById(
+    'dial'
+  );
+
+
+/* ======================
+   STORAGE
+====================== */
+
+let current = localStorage.getItem(
+  'radio-feeling'
+);
+
+
+if(current === null){
+
+  current =
+    getDefaultChannel();
+
+}else{
+
+  current =
+    Number(current);
+
+}
+
+
+/* ======================
+   UPDATE
+====================== */
+
+function updateUI(){
+
+  const channel =
+    channels[current];
+
+
+  feeling.textContent =
+    channel.name;
+
+  frequency.textContent =
+    channel.freq;
+
+
+  const positions = [
+
+    '0%',
+    '25%',
+    '50%',
+    '75%',
+    '100%'
+
+  ];
+
+
+  point.style.left =
+    positions[current];
+
+
+  localStorage.setItem(
+    'radio-feeling',
+    current
+  );
+
+}
+
+
+/* ======================
+   DIAL CLICK
+====================== */
+
+dial.addEventListener(
+  'click',
+  ()=>{
+
+    current++;
+
+    if(
+      current >= channels.length
+    ){
+
+      current = 0;
+
+    }
+
+    updateUI();
+
+  }
+);
+
+
+/* ======================
+   INIT
+====================== */
+
+updateUI();
+
+</script>
+
+</body>
+
+</html>
